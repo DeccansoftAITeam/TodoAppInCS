@@ -2,6 +2,7 @@ using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
 using TodoApi.Data;
 
+// Configures and starts the ASP.NET Core Todo API.
 var builder = WebApplication.CreateBuilder(args);
 
 // ---- Services ----

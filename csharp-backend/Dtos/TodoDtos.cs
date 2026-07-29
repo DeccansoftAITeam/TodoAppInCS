@@ -3,6 +3,7 @@ using System.Text.Json.Serialization;
 
 namespace TodoApi.Dtos;
 
+/// <summary>Request payload for creating a todo item.</summary>
 public class TodoCreateDto
 {
     [Required]
@@ -18,6 +19,7 @@ public class TodoCreateDto
     public string Priority { get; set; } = "medium";
 }
 
+/// <summary>Request payload for partially updating a todo item.</summary>
 public class TodoUpdateDto
 {
     [StringLength(255, MinimumLength = 1)]
@@ -32,6 +34,7 @@ public class TodoUpdateDto
     public string? Priority { get; set; }
 }
 
+/// <summary>Response payload for a single todo item.</summary>
 public class TodoOutDto
 {
     public int Id { get; set; }
@@ -47,6 +50,7 @@ public class TodoOutDto
     public DateTime UpdatedAt { get; set; }
 }
 
+/// <summary>Aggregated todo statistics returned by the stats endpoint.</summary>
 public class TodoStatsDto
 {
     public int Total { get; set; }
