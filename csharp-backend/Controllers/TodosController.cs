@@ -11,6 +11,7 @@ namespace TodoApi.Controllers;
 [Route("api/[controller]")]
 public class TodosController : ControllerBase
 {
+    // Supported priority values for filtering and updates.
     private static readonly string[] ValidPriorities = { "low", "medium", "high" };
 
     private readonly TodoContext _db;
@@ -168,6 +169,7 @@ public class TodosController : ControllerBase
         return NoContent();
     }
 
+    // Maps persistence model to API response DTO.
     private static TodoOutDto ToOut(Todo todo) => new()
     {
         Id = todo.Id,

@@ -2,6 +2,7 @@
 
 namespace TodoApi.Tests;
 
+/// <summary>Unit tests for calculator operations.</summary>
 public class MathTests
 {
     [Fact]
