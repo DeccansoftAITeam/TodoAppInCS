@@ -14,8 +14,8 @@ export default function Header() {
           </svg>
         </div>
         <div>
-          <h1>Taskly</h1>
-          <p className="tagline">Stay organized. Get things done.</p>
+          <h1>MyTaskManager</h1>
+          <p className="tagline">My anytime assistant for tracking my tasks.</p>
         </div>
       </div>
     </header>
