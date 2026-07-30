@@ -1,6 +1,6 @@
-# Taskly — Todo App
+# MyTaskManager — Todo App
 
-A professional todo manager with a **React + Vite** frontend and a **FastAPI + SQLite** backend.
+My anytime assistant for tracking my tasks, built with a **React + Vite** frontend and a **FastAPI + SQLite** backend.
 
 ## Features
 
