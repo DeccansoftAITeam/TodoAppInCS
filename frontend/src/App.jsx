@@ -15,7 +15,7 @@ const PRIORITY_META = {
 export default function App() {
   const [todos, setTodos] = useState([]);
   const [stats, setStats] = useState({ total: 0, completed: 0, pending: 0, low: 0, medium: 0, high: 0 });
-  const [filter, setFilter] = useState({ completed: "all", priority: "all" });
+  const [filter, setFilter] = useState({ completed: "all", priority: "all", category: "all" });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 

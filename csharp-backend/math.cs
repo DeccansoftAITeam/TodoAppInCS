@@ -5,11 +5,11 @@ namespace TodoApi;
 public class Math
 {
     /// <summary>First operand for operations.</summary>
-    public int Operand1 { get; set; }
+    public double Operand1 { get; set; }
     /// <summary>Second operand for operations.</summary>
-    public int Operand2 { get; set; }
+    public double Operand2 { get; set; }
     /// <summary>Result of the last operation.</summary>
-    public int Result { get; set; }
+    public double Result { get; set; }
 
     /// <summary>Initializes operands and result to zero.</summary>
     public Math()
@@ -19,7 +19,7 @@ public class Math
         Result = 0;
     }
     /// <summary>Initializes operands with supplied values.</summary>
-    public Math(int operand1, int operand2)
+    public Math(double operand1, double operand2)
     {
         Operand1 = operand1;
         Operand2 = operand2;

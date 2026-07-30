@@ -21,6 +21,7 @@ public class TodoContext : DbContext
             entity.Property(e => e.Title).IsRequired().HasMaxLength(255);
             entity.Property(e => e.Description).HasMaxLength(1024);
             entity.Property(e => e.Priority).IsRequired().HasMaxLength(16);
+            entity.Property(e => e.Category).IsRequired().HasMaxLength(64);
             entity.HasIndex(e => e.Title);
         });
     }

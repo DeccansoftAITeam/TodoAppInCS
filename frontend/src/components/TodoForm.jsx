@@ -5,6 +5,7 @@ const PRIORITIES = ["low", "medium", "high"];
 export default function TodoForm({ onCreate, priorityMeta }) {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
+  const [category, setCategory] = useState("General");
   const [priority, setPriority] = useState("medium");
   const [expanded, setExpanded] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -17,11 +18,13 @@ export default function TodoForm({ onCreate, priorityMeta }) {
       await onCreate({
         title: title.trim(),
         description: description.trim(),
+        category: category.trim() || "General",
         priority,
         completed: false,
       });
       setTitle("");
       setDescription("");
+      setCategory("General");
       setPriority("medium");
       setExpanded(false);
     } finally {
@@ -53,6 +56,14 @@ export default function TodoForm({ onCreate, priorityMeta }) {
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             rows={2}
+          />
+          <input
+            className="form-input"
+            type="text"
+            placeholder="Category (default: General)"
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+            maxLength={64}
           />
           <div className="priority-picker" role="radiogroup" aria-label="Priority">
             {PRIORITIES.map((p) => (

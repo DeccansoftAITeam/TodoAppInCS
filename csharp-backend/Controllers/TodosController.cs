@@ -28,6 +28,7 @@ public class TodosController : ControllerBase
     public async Task<ActionResult<IEnumerable<TodoOutDto>>> GetTodos(
         [FromQuery] bool? completed,
         [FromQuery] string? priority,
+        [FromQuery] string? category,
         [FromQuery] int skip = 0,
         [FromQuery] int limit = 100)
     {
@@ -41,6 +42,12 @@ public class TodosController : ControllerBase
         if (!string.IsNullOrEmpty(priority))
         {
             query = query.Where(t => t.Priority == priority);
+        }
+
+        if (!string.IsNullOrWhiteSpace(category))
+        {
+            var normalizedCategory = NormalizeCategory(category);
+            query = query.Where(t => (t.Category ?? "General") == normalizedCategory);
         }
 
         var todos = await query
@@ -98,6 +105,7 @@ public class TodosController : ControllerBase
             Description = dto.Description ?? string.Empty,
             Completed = dto.Completed,
             Priority = dto.Priority,
+            Category = NormalizeCategory(dto.Category),
             CreatedAt = now,
             UpdatedAt = now,
         };
@@ -147,6 +155,11 @@ public class TodosController : ControllerBase
             todo.Priority = priority;
         }
 
+        if (dto.Category is not null)
+        {
+            todo.Category = NormalizeCategory(dto.Category);
+        }
+
         todo.UpdatedAt = DateTime.UtcNow;
         await _db.SaveChangesAsync();
 
@@ -177,7 +190,19 @@ public class TodosController : ControllerBase
         Description = todo.Description,
         Completed = todo.Completed,
         Priority = todo.Priority,
+        Category = NormalizeCategory(todo.Category),
         CreatedAt = todo.CreatedAt,
         UpdatedAt = todo.UpdatedAt,
     };
+
+    // Empty or whitespace values are treated as the default category.
+    private static string NormalizeCategory(string? category)
+    {
+        if (string.IsNullOrWhiteSpace(category))
+        {
+            return "General";
+        }
+
+        return category.Trim();
+    }
 }

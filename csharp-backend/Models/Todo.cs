@@ -18,6 +18,9 @@ public class Todo
     /// <summary>One of "low", "medium", "high".</summary>
     public string Priority { get; set; } = "medium";
 
+    /// <summary>Logical grouping for a todo (for example: General, Work, Personal).</summary>
+    public string Category { get; set; } = "General";
+
     /// <summary>UTC timestamp when the todo was created.</summary>
     public DateTime CreatedAt { get; set; }
 

@@ -27,7 +27,7 @@ builder.Services.AddDbContext<TodoContext>(options =>
 builder.Services.AddCors(options =>
 {
     options.AddDefaultPolicy(policy =>
-        policy.WithOrigins("http://localhost:5174", "http://127.0.0.1:5174")
+        policy.WithOrigins("http://localhost:5173", "http://127.0.0.1:5173")
               .AllowAnyHeader()
               .AllowAnyMethod());
 });
@@ -49,6 +49,41 @@ using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<TodoContext>();
     db.Database.EnsureCreated();
+    EnsureCategoryColumn(db);
 }
 
 app.Run();
+
+static void EnsureCategoryColumn(TodoContext db)
+{
+    using var connection = db.Database.GetDbConnection();
+    connection.Open();
+
+    var hasCategory = false;
+    using (var tableInfo = connection.CreateCommand())
+    {
+        tableInfo.CommandText = "PRAGMA table_info('Todos');";
+        using var reader = tableInfo.ExecuteReader();
+        while (reader.Read())
+        {
+            var columnName = reader[1]?.ToString();
+            if (string.Equals(columnName, "Category", StringComparison.OrdinalIgnoreCase))
+            {
+                hasCategory = true;
+                break;
+            }
+        }
+    }
+
+    if (!hasCategory)
+    {
+        using var alterTable = connection.CreateCommand();
+        alterTable.CommandText = "ALTER TABLE Todos ADD COLUMN Category TEXT NOT NULL DEFAULT 'General';";
+        alterTable.ExecuteNonQuery();
+        return;
+    }
+
+    using var normalize = connection.CreateCommand();
+    normalize.CommandText = "UPDATE Todos SET Category = 'General' WHERE Category IS NULL OR trim(Category) = '';";
+    normalize.ExecuteNonQuery();
+}

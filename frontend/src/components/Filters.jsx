@@ -42,6 +42,19 @@ export default function Filters({ filter, onChange, stats, onClearCompleted }) {
           ))}
         </select>
 
+        <input
+          className="form-input filter-category-input"
+          type="text"
+          value={filter.category === "all" ? "" : filter.category}
+          placeholder="Filter: category"
+          maxLength={64}
+          onChange={(e) => {
+            const value = e.target.value.trim();
+            onChange({ ...filter, category: value === "" ? "all" : value });
+          }}
+          aria-label="Filter by category"
+        />
+
         {stats.completed > 0 && (
           <button className="btn btn-ghost" onClick={onClearCompleted}>
             Clear done ({stats.completed})

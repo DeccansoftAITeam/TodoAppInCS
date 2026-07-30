@@ -4,16 +4,23 @@ export default function TodoItem({ todo, onToggle, onUpdate, onDelete, priorityM
   const [editing, setEditing] = useState(false);
   const [title, setTitle] = useState(todo.title);
   const [description, setDescription] = useState(todo.description || "");
+  const [category, setCategory] = useState(todo.category || "General");
   const [priority, setPriority] = useState(todo.priority);
 
   const save = () => {
-    onUpdate(todo.id, { title: title.trim(), description: description.trim(), priority });
+    onUpdate(todo.id, {
+      title: title.trim(),
+      description: description.trim(),
+      category: category.trim() || "General",
+      priority,
+    });
     setEditing(false);
   };
 
   const cancel = () => {
     setTitle(todo.title);
     setDescription(todo.description || "");
+    setCategory(todo.category || "General");
     setPriority(todo.priority);
     setEditing(false);
   };
@@ -35,6 +42,13 @@ export default function TodoItem({ todo, onToggle, onUpdate, onDelete, priorityM
           onChange={(e) => setDescription(e.target.value)}
           rows={2}
           placeholder="Description"
+        />
+        <input
+          className="edit-input"
+          value={category}
+          onChange={(e) => setCategory(e.target.value)}
+          placeholder="Category"
+          maxLength={64}
         />
         <div className="edit-controls">
           <select
@@ -81,6 +95,7 @@ export default function TodoItem({ todo, onToggle, onUpdate, onDelete, priorityM
       <div className="todo-body">
         <div className="todo-top">
           <span className="todo-title">{todo.title}</span>
+          <span className="category-badge">{todo.category || "General"}</span>
           <span className="priority-badge">
             <span className={`priority-dot ${meta.dotClass}`} />
             {meta.label}

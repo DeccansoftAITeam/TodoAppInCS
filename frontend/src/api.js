@@ -28,6 +28,9 @@ export async function fetchTodos(filters = {}) {
   if (filters.priority && filters.priority !== "all") {
     params.set("priority", filters.priority);
   }
+  if (filters.category && filters.category !== "all") {
+    params.set("category", filters.category);
+  }
   const query = params.toString();
   return request(`/todos${query ? `?${query}` : ""}`);
 }

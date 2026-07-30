@@ -17,6 +17,9 @@ public class TodoCreateDto
 
     [RegularExpression("^(low|medium|high)$")]
     public string Priority { get; set; } = "medium";
+
+    [StringLength(64)]
+    public string Category { get; set; } = "General";
 }
 
 /// <summary>Request payload for partially updating a todo item.</summary>
@@ -32,6 +35,9 @@ public class TodoUpdateDto
 
     [RegularExpression("^(low|medium|high)$")]
     public string? Priority { get; set; }
+
+    [StringLength(64)]
+    public string? Category { get; set; }
 }
 
 /// <summary>Response payload for a single todo item.</summary>
@@ -42,6 +48,7 @@ public class TodoOutDto
     public string Description { get; set; } = string.Empty;
     public bool Completed { get; set; }
     public string Priority { get; set; } = string.Empty;
+    public string Category { get; set; } = string.Empty;
 
     [JsonPropertyName("created_at")]
     public DateTime CreatedAt { get; set; }
