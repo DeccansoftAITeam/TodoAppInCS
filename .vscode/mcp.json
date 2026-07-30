@@ -1,0 +1,21 @@
+{
+	"servers": {
+		"io.github.github/github-mcp-server": {
+			"type": "http",
+			"url": "https://api.githubcopilot.com/mcp/",
+			"headers": {
+				"Authorization": "Bearer ${input:pat}"
+			},
+			"gallery": "https://api.mcp.github.com",
+			"version": "1.7.0"
+		}
+	},
+	"inputs": [
+		{
+			"id": "pat",
+			"type": "promptString",
+			"description": "GitHub Personal Access Token",
+			"password": true
+		}
+	]
+}
