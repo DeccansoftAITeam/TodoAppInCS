@@ -78,12 +78,12 @@ public class Math
     }
 
     /// <summary>Computes the arcsine (in radians) of Operand1. Operand1 must be in [-1, 1].</summary>
-    public void Asin()
-    {
-        if (Operand1 < -1 || Operand1 > 1)
-            throw new ArgumentOutOfRangeException(nameof(Operand1), "Value must be in the range [-1, 1].");
-        Result = System.Math.Asin(Operand1);
-    }
+public void Asin()
+{
+    if (double.IsNaN(Operand1) || Operand1 < -1 || Operand1 > 1)
+        throw new ArgumentOutOfRangeException(nameof(Operand1), "Value must be in the range [-1, 1].");
+    Result = System.Math.Asin(Operand1);
+}
 
     /// <summary>Computes the arccosine (in radians) of Operand1. Operand1 must be in [-1, 1].</summary>
     public void Acos()
