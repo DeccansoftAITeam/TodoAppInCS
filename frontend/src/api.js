@@ -1,10 +1,12 @@
 const API_BASE = "http://localhost:8000/api";
 
 async function request(path, options = {}) {
+  // Make HTTP request to API endpoint with JSON content-type header and merge any additional options
   const res = await fetch(`${API_BASE}${path}`, {
     headers: { "Content-Type": "application/json" },
     ...options,
   });
+  // Return null for successful requests with no content (204 status)
   if (res.status === 204) return null;
   if (!res.ok) {
     let detail = `Request failed (${res.status})`;
@@ -27,6 +29,9 @@ export async function fetchTodos(filters = {}) {
   }
   if (filters.priority && filters.priority !== "all") {
     params.set("priority", filters.priority);
+  }
+  if (filters.category && filters.category !== "all") {
+    params.set("category", filters.category);
   }
   const query = params.toString();
   return request(`/todos${query ? `?${query}` : ""}`);

@@ -1,13 +1,19 @@
 import { useState } from "react";
 
-export default function TodoItem({ todo, onToggle, onUpdate, onDelete, priorityMeta }) {
+export default function TodoItem({ todo, onToggle, onUpdate, onDelete, priorityMeta, categoryMeta }) {
   const [editing, setEditing] = useState(false);
   const [title, setTitle] = useState(todo.title);
   const [description, setDescription] = useState(todo.description || "");
   const [priority, setPriority] = useState(todo.priority);
+  const [category, setCategory] = useState(todo.category);
 
   const save = () => {
-    onUpdate(todo.id, { title: title.trim(), description: description.trim(), priority });
+    onUpdate(todo.id, {
+      title: title.trim(),
+      description: description.trim(),
+      priority,
+      category,
+    });
     setEditing(false);
   };
 
@@ -15,10 +21,12 @@ export default function TodoItem({ todo, onToggle, onUpdate, onDelete, priorityM
     setTitle(todo.title);
     setDescription(todo.description || "");
     setPriority(todo.priority);
+    setCategory(todo.category);
     setEditing(false);
   };
 
   const meta = priorityMeta[todo.priority];
+  const categoryInfo = categoryMeta[todo.category];
 
   if (editing) {
     return (
@@ -45,6 +53,18 @@ export default function TodoItem({ todo, onToggle, onUpdate, onDelete, priorityM
             <option value="low">Low</option>
             <option value="medium">Medium</option>
             <option value="high">High</option>
+          </select>
+          <select
+            className="select select-sm"
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+            aria-label="Category"
+          >
+            {Object.entries(categoryMeta).map(([value, { label }]) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
           </select>
           <div className="edit-buttons">
             <button className="btn btn-primary btn-sm" onClick={save} disabled={!title.trim()}>
@@ -85,6 +105,7 @@ export default function TodoItem({ todo, onToggle, onUpdate, onDelete, priorityM
             <span className={`priority-dot ${meta.dotClass}`} />
             {meta.label}
           </span>
+          <span className="category-badge">{categoryInfo.label}</span>
         </div>
         {todo.description && <p className="todo-desc">{todo.description}</p>}
         <span className="todo-date">{new Date(todo.created_at).toLocaleString()}</span>
