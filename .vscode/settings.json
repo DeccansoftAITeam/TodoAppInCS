@@ -1,0 +1,12 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "/^Rename-Item -Path backend-csharp/TodoApi\\.Tests/UnitTest1\\.cs -NewName MyMathTests\\.cs$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^dotnet test TodosApp\\.slnx$/": {
+            "approve": true,
+            "matchCommandLine": true
+        }
+    }
+}

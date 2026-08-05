@@ -12,10 +12,16 @@ const PRIORITY_META = {
   high: { label: "High", dotClass: "dot-high" },
 };
 
+const CATEGORY_META = {
+  general: { label: "General" },
+  personal: { label: "Personal" },
+  official: { label: "Official" },
+};
+
 export default function App() {
   const [todos, setTodos] = useState([]);
   const [stats, setStats] = useState({ total: 0, completed: 0, pending: 0, low: 0, medium: 0, high: 0 });
-  const [filter, setFilter] = useState({ completed: "all", priority: "all" });
+  const [filter, setFilter] = useState({ completed: "all", priority: "all", category: "all" });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -69,9 +75,15 @@ export default function App() {
         <Header />
         <StatsBar stats={stats} />
 
-        <TodoForm onCreate={handleCreate} priorityMeta={PRIORITY_META} />
+        <TodoForm onCreate={handleCreate} priorityMeta={PRIORITY_META} categoryMeta={CATEGORY_META} />
 
-        <Filters filter={filter} onChange={setFilter} stats={stats} onClearCompleted={handleClearCompleted} />
+        <Filters
+          filter={filter}
+          onChange={setFilter}
+          stats={stats}
+          onClearCompleted={handleClearCompleted}
+          categoryMeta={CATEGORY_META}
+        />
 
         {error && (
           <div className="alert" role="alert">
@@ -86,6 +98,7 @@ export default function App() {
           onUpdate={handleUpdate}
           onDelete={handleDelete}
           priorityMeta={PRIORITY_META}
+          categoryMeta={CATEGORY_META}
         />
       </div>
     </div>

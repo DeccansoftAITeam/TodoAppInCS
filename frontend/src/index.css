@@ -457,6 +457,17 @@ select {
   background: var(--surface-2);
 }
 
+.category-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--primary);
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+}
+
 .todo-desc {
   margin: 0;
   font-size: 13px;

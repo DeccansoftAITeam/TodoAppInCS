@@ -1,6 +1,6 @@
 import TodoItem from "./TodoItem.jsx";
 
-export default function TodoList({ todos, loading, onToggle, onUpdate, onDelete, priorityMeta }) {
+export default function TodoList({ todos, loading, onToggle, onUpdate, onDelete, priorityMeta, categoryMeta }) {
   if (loading && todos.length === 0) {
     return (
       <ul className="todo-list">
@@ -31,6 +31,7 @@ export default function TodoList({ todos, loading, onToggle, onUpdate, onDelete,
           onUpdate={onUpdate}
           onDelete={onDelete}
           priorityMeta={priorityMeta}
+          categoryMeta={categoryMeta}
         />
       ))}
     </ul>

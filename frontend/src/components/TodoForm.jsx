@@ -2,10 +2,11 @@ import { useState } from "react";
 
 const PRIORITIES = ["low", "medium", "high"];
 
-export default function TodoForm({ onCreate, priorityMeta }) {
+export default function TodoForm({ onCreate, priorityMeta, categoryMeta }) {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [priority, setPriority] = useState("medium");
+  const [category, setCategory] = useState("general");
   const [expanded, setExpanded] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
@@ -18,11 +19,13 @@ export default function TodoForm({ onCreate, priorityMeta }) {
         title: title.trim(),
         description: description.trim(),
         priority,
+        category,
         completed: false,
       });
       setTitle("");
       setDescription("");
       setPriority("medium");
+      setCategory("general");
       setExpanded(false);
     } finally {
       setSubmitting(false);
@@ -69,6 +72,18 @@ export default function TodoForm({ onCreate, priorityMeta }) {
               </button>
             ))}
           </div>
+          <select
+            className="select"
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+            aria-label="Category"
+          >
+            {Object.entries(categoryMeta).map(([value, { label }]) => (
+              <option key={value} value={value}>
+                Category: {label}
+              </option>
+            ))}
+          </select>
         </div>
       )}
     </form>
