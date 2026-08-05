@@ -11,7 +11,7 @@ const PRIORITIES = [
   { key: "high", label: "High" },
 ];
 
-export default function Filters({ filter, onChange, stats, onClearCompleted }) {
+export default function Filters({ filter, onChange, stats, onClearCompleted, categoryMeta }) {
   return (
     <div className="filters">
       <div className="tabs" role="tablist" aria-label="Status filter">
@@ -41,19 +41,19 @@ export default function Filters({ filter, onChange, stats, onClearCompleted }) {
             </option>
           ))}
         </select>
-
-        <input
-          className="form-input filter-category-input"
-          type="text"
-          value={filter.category === "all" ? "" : filter.category}
-          placeholder="Filter: category"
-          maxLength={64}
-          onChange={(e) => {
-            const value = e.target.value.trim();
-            onChange({ ...filter, category: value === "" ? "all" : value });
-          }}
+        <select
+          className="select"
+          value={filter.category}
+          onChange={(e) => onChange({ ...filter, category: e.target.value })}
           aria-label="Filter by category"
-        />
+        >
+          <option value="all">Category: All</option>
+          {Object.entries(categoryMeta).map(([value, { label }]) => (
+            <option key={value} value={value}>
+              Category: {label}
+            </option>
+          ))}
+        </select>
 
         {stats.completed > 0 && (
           <button className="btn btn-ghost" onClick={onClearCompleted}>

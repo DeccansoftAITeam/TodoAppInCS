@@ -2,11 +2,11 @@ import { useState } from "react";
 
 const PRIORITIES = ["low", "medium", "high"];
 
-export default function TodoForm({ onCreate, priorityMeta }) {
+export default function TodoForm({ onCreate, priorityMeta, categoryMeta }) {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
-  const [category, setCategory] = useState("General");
   const [priority, setPriority] = useState("medium");
+  const [category, setCategory] = useState("general");
   const [expanded, setExpanded] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
@@ -18,14 +18,14 @@ export default function TodoForm({ onCreate, priorityMeta }) {
       await onCreate({
         title: title.trim(),
         description: description.trim(),
-        category: category.trim() || "General",
         priority,
+        category,
         completed: false,
       });
       setTitle("");
       setDescription("");
-      setCategory("General");
       setPriority("medium");
+      setCategory("general");
       setExpanded(false);
     } finally {
       setSubmitting(false);
@@ -57,14 +57,6 @@ export default function TodoForm({ onCreate, priorityMeta }) {
             onChange={(e) => setDescription(e.target.value)}
             rows={2}
           />
-          <input
-            className="form-input"
-            type="text"
-            placeholder="Category (default: General)"
-            value={category}
-            onChange={(e) => setCategory(e.target.value)}
-            maxLength={64}
-          />
           <div className="priority-picker" role="radiogroup" aria-label="Priority">
             {PRIORITIES.map((p) => (
               <button
@@ -80,6 +72,18 @@ export default function TodoForm({ onCreate, priorityMeta }) {
               </button>
             ))}
           </div>
+          <select
+            className="select"
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+            aria-label="Category"
+          >
+            {Object.entries(categoryMeta).map(([value, { label }]) => (
+              <option key={value} value={value}>
+                Category: {label}
+              </option>
+            ))}
+          </select>
         </div>
       )}
     </form>

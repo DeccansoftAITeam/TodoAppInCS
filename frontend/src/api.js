@@ -1,10 +1,12 @@
 const API_BASE = "http://localhost:8000/api";
 
 async function request(path, options = {}) {
+  // Make HTTP request to API endpoint with JSON content-type header and merge any additional options
   const res = await fetch(`${API_BASE}${path}`, {
     headers: { "Content-Type": "application/json" },
     ...options,
   });
+  // Return null for successful requests with no content (204 status)
   if (res.status === 204) return null;
   if (!res.ok) {
     let detail = `Request failed (${res.status})`;
