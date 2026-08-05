@@ -217,7 +217,7 @@ public class Math
         Result = System.Math.Sqrt(Operand1 * Operand1 + Operand2 * Operand2);
     }
 
-    /// <summary>Computes Operand1 modulo Operand2 (IEEE remainder). Operand2 must not be zero.</summary>
+/// <summary>Computes Operand1 modulo Operand2 (remainder operator %). Operand2 must not be zero.</summary>
     public void Mod()
     {
         if (Operand2 == 0)
