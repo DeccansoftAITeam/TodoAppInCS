@@ -92,4 +92,104 @@ public class MathTests
         Assert.Equal(0, math.Operand2);
         Assert.Equal(0, math.Result);
     }
+
+    // ── Trigonometric tests ────────────────────────────────────────────────
+
+    [Fact]
+    public void Sin_OfZero_ReturnsZero()
+    {
+        var math = new Math(0, 0);
+        math.Sin();
+        Assert.Equal(0.0, math.Result, 10);
+    }
+
+    [Fact]
+    public void Sin_OfPiOverTwo_ReturnsOne()
+    {
+        var math = new Math(System.Math.PI / 2, 0);
+        math.Sin();
+        Assert.Equal(1.0, math.Result, 10);
+    }
+
+    [Fact]
+    public void Cos_OfZero_ReturnsOne()
+    {
+        var math = new Math(0, 0);
+        math.Cos();
+        Assert.Equal(1.0, math.Result, 10);
+    }
+
+    [Fact]
+    public void Cos_OfPi_ReturnsNegativeOne()
+    {
+        var math = new Math(System.Math.PI, 0);
+        math.Cos();
+        Assert.Equal(-1.0, math.Result, 10);
+    }
+
+    // ── Sqrt domain error tests ────────────────────────────────────────────
+
+    [Fact]
+    public void Sqrt_OfPositiveNumber_ReturnsCorrectResult()
+    {
+        var math = new Math(9, 0);
+        math.Sqrt();
+        Assert.Equal(3.0, math.Result, 10);
+    }
+
+    [Fact]
+    public void Sqrt_OfNegativeNumber_ThrowsArgumentOutOfRangeException()
+    {
+        var math = new Math(-1, 0);
+        Assert.Throws<ArgumentOutOfRangeException>(() => math.Sqrt());
+    }
+
+    // ── Log domain error tests ─────────────────────────────────────────────
+
+    [Fact]
+    public void Log_OfPositiveNumber_ReturnsCorrectResult()
+    {
+        var math = new Math(System.Math.E, 0);
+        math.Log();
+        Assert.Equal(1.0, math.Result, 10);
+    }
+
+    [Fact]
+    public void Log_OfZero_ThrowsArgumentOutOfRangeException()
+    {
+        var math = new Math(0, 0);
+        Assert.Throws<ArgumentOutOfRangeException>(() => math.Log());
+    }
+
+    [Fact]
+    public void Log_OfNegativeNumber_ThrowsArgumentOutOfRangeException()
+    {
+        var math = new Math(-1, 0);
+        Assert.Throws<ArgumentOutOfRangeException>(() => math.Log());
+    }
+
+    // ── Factorial tests ────────────────────────────────────────────────────
+
+    [Fact]
+    public void Factorial_OfZero_ReturnsOne()
+    {
+        var math = new Math(0, 0);
+        math.Factorial();
+        Assert.Equal(1.0, math.Result);
+    }
+
+    [Fact]
+    public void Factorial_OfFive_Returns120()
+    {
+        var math = new Math(5, 0);
+        math.Factorial();
+        Assert.Equal(120.0, math.Result);
+    }
+
+    [Fact]
+    public void Factorial_OfNegativeNumber_ThrowsArgumentOutOfRangeException()
+    {
+        var math = new Math(-1, 0);
+        Assert.Throws<ArgumentOutOfRangeException>(() => math.Factorial());
+    }
 }

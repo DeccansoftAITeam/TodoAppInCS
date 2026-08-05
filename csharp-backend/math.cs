@@ -214,7 +214,7 @@ public void Asin()
     /// <summary>Computes the hypotenuse: sqrt(Operand1² + Operand2²).</summary>
 public void Hypot()
 {
-    Result = System.Math.Hypot(Operand1, Operand2);
+    Result = double.Hypot(Operand1, Operand2);
 }
 
 /// <summary>Computes Operand1 modulo Operand2 (remainder operator %). Operand2 must not be zero.</summary>
