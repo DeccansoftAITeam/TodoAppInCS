@@ -70,11 +70,11 @@ public class MathTests
     }
 
     [Fact]
-    public void Divide_WithRemainder_TruncatesTowardZero()
+    public void Divide_WithRemainder_ReturnsDecimalResult()
     {
         var math = new Math(7, 2);
         math.Divide();
-        Assert.Equal(3, math.Result);
+        Assert.Equal(3.5, math.Result);
     }
 
     [Fact]
